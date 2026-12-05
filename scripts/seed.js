@@ -49,7 +49,7 @@ const run = async () => {
   const adminEmail = env.SEED_ADMIN_EMAIL;
   let admin = await User.findOne({ email: adminEmail });
   if (!admin) {
-    admin = await User.create({
+    await User.create({
       name: "Sakura Admin",
       email: adminEmail,
       password: env.SEED_ADMIN_PASSWORD,

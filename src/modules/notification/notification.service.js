@@ -2,7 +2,7 @@ import { Notification } from "./notification.model.js";
 import { env } from "../../config/env.js";
 import { logger } from "../../config/logger.js";
 
-export const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "\'": "&#39;" })[char]);
+export const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[char]);
 
 export const enqueueEmail = async ({ dedupeKey, recipient, subject, html }, session = null) => {
   if (!recipient) return;

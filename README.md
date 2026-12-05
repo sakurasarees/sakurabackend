@@ -4,7 +4,7 @@ Modular Node.js/Express API for the Sakura saree store. Uses MongoDB/Mongoose, R
 
 ## Runtime requirements
 
-- Node.js 20 or newer
+- Node.js 20.19 or newer
 - MongoDB replica set (MongoDB Atlas is suitable). Checkout, returns and product/media updates use transactions.
 - Redis for distributed API/auth rate limiting and catalogue caching in production
 - Cloudinary for production product images/videos
@@ -94,11 +94,10 @@ Run `npm run indexes` after deployment and before accepting traffic. It creates 
 ## Tests and checks
 
 ```bash
-npm test
-npm run check
+npm run validate
 ```
 
-The included Node test suite covers commerce calculations, pincode validation, signature comparison, media signatures, upload MIME/size limits and image/video count caps. The API also requires integration tests against a replica-set MongoDB and Razorpay sandbox before launch; see the release checklist below.
+This runs ESLint, JavaScript syntax checks, and the included Node test suite, which covers commerce calculations, pincode validation, signature comparison, media signatures, upload MIME/size limits and image/video count caps. The API also requires integration tests against a replica-set MongoDB and Razorpay sandbox before launch; see the release checklist below.
 
 ## Important release gates / limitations
 

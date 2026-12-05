@@ -2,7 +2,7 @@ import { Router } from "express";
 import { Product } from "../modules/product/product.model.js";
 import { env } from "../config/env.js";
 const router = Router();
-const xmlEscape = (value) => String(value).replace(/[<>&'\"]/g, (char) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[char]);
+const xmlEscape = (value) => String(value).replace(/[<>&'"]/g, (char) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[char]);
 router.get("/", async (_req, res, next) => {
   try {
     const products = await Product.find({ isActive: true }).select("slug updatedAt").sort("updatedAt").limit(50000).lean();

@@ -91,8 +91,8 @@ export const updateProduct = catchAsync(async (req, res) => {
 
   const { seoMetaTitle, seoMetaDescription, removeMediaIds, imageOrder, videoOrder, clearDiscountPrice, clearSku, clearVendor, ...updates } = req.body;
   let removeIds = [];
-  let requestedImageOrder = null;
-  let requestedVideoOrder = null;
+  let requestedImageOrder;
+  let requestedVideoOrder;
   try {
     removeIds = removeMediaIds ? JSON.parse(removeMediaIds) : [];
     requestedImageOrder = imageOrder ? JSON.parse(imageOrder) : null;

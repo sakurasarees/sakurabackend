@@ -10,6 +10,8 @@
     "seed": "node scripts/seed.js",
     "test": "node --test",
     "check": "node scripts/checkSyntax.js",
+    "lint": "eslint .",
+    "validate": "npm run lint && npm run check && npm test",
     "indexes": "node scripts/createIndexes.js"
   },
   "dependencies": {
@@ -37,9 +39,12 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "globals": "^17.0.0",
     "nodemon": "^3.1.4"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.19.0"
   }
 }

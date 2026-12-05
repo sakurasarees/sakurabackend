@@ -4,7 +4,7 @@ import rateLimit from "express-rate-limit";
 import mongoSanitize from "express-mongo-sanitize";
 import hpp from "hpp";
 import { ApiError } from "../utils/ApiError.js";
-import { corsOrigins, env, isProd } from "../config/env.js";
+import { corsOrigins, isProd } from "../config/env.js";
 import redisClient from "../config/redis.js";
 
 class RedisRateLimitStore {
@@ -24,7 +24,7 @@ class RedisRateLimitStore {
         const totalHits = Number(result[0]);
         const ttl = Math.max(0, Number(result[1]));
         return { totalHits, resetTime: new Date(Date.now() + ttl) };
-      } catch (error) {
+      } catch {
         if (isProd) throw ApiError.serviceUnavailable("Rate limiting service is temporarily unavailable");
         // Development can fall back to a bounded local counter.
       }

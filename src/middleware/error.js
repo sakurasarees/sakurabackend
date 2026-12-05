@@ -1,7 +1,7 @@
 import { logger } from "../config/logger.js";
 import { isProd } from "../config/env.js";
 
-export const notFoundHandler = (req, res, next) => {
+export const notFoundHandler = (req, res) => {
   res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
 };
 
