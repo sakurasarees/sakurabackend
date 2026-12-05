@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { z } from "zod";
+import { protect, restrictTo } from "../../middleware/auth.js";
+import { auditAdminAction } from "../../middleware/audit.js";
+import { validate } from "../../middleware/validate.js";
+import * as ctrl from "./coupon.controller.js";
+const router = Router();
+router.post("/validate", protect, validate({ body: z.object({ code: z.string().trim().min(2).max(32), subtotal: z.coerce.number().min(0) }) }), ctrl.validateCoupon);
+router.get("/", protect, restrictTo("admin"), ctrl.listCoupons);
+const schema = z.object({ code: z.string().trim().min(2).max(32), type: z.enum(["percentage", "fixed"]), value: z.coerce.number().positive(), minOrderAmount: z.coerce.number().min(0).optional(), maxDiscount: z.coerce.number().positive().optional(), usageLimit: z.coerce.number().int().positive().optional(), perUserLimit: z.literal(1).optional(), startsAt: z.coerce.date().optional(), expiresAt: z.coerce.date().optional(), isActive: z.boolean().optional() });
+router.post("/", protect, restrictTo("admin"), auditAdminAction("coupon.create"), validate({ body: schema }), ctrl.createCoupon);
+router.patch("/:id", protect, restrictTo("admin"), auditAdminAction("coupon.update"), validate({ body: schema.partial() }), ctrl.updateCoupon);
+export default router;

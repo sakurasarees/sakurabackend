@@ -1,0 +1,14 @@
+import { Router } from "express";
+import { z } from "zod";
+import { protect, restrictTo } from "../../middleware/auth.js";
+import { auditAdminAction } from "../../middleware/audit.js";
+import { validate } from "../../middleware/validate.js";
+import * as ctrl from "./vendor.controller.js";
+const router = Router();
+const schema = z.object({ name: z.string().trim().min(2).max(120), code: z.string().trim().min(2).max(24).regex(/^[a-zA-Z0-9_-]+$/), email: z.string().email().optional(), phone: z.string().max(24).optional(), notes: z.string().max(1000).optional() });
+router.use(protect, restrictTo("admin"));
+router.get("/", ctrl.listVendors);
+router.post("/", auditAdminAction("vendor.create"), validate({ body: schema }), ctrl.createVendor);
+router.patch("/:id", auditAdminAction("vendor.update"), validate({ body: schema.partial() }), ctrl.updateVendor);
+router.delete("/:id", auditAdminAction("vendor.archive"), ctrl.archiveVendor);
+export default router;

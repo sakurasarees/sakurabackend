@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { z } from "zod";
+import { protect, restrictTo } from "../../middleware/auth.js";
+import { auditAdminAction } from "../../middleware/audit.js";
+import { validate } from "../../middleware/validate.js";
+import * as ctrl from "./review.controller.js";
+const router = Router();
+router.get("/product/:productId", ctrl.listProductReviews);
+router.post("/product/:productId", protect, validate({ body: z.object({ orderId: z.string().regex(/^[a-f\d]{24}$/i), rating: z.coerce.number().int().min(1).max(5), title: z.string().max(120).optional(), comment: z.string().max(2000).optional() }) }), ctrl.createReview);
+router.get("/admin/pending", protect, restrictTo("admin"), ctrl.listPendingReviews);
+router.patch("/:id/moderate", protect, restrictTo("admin"), auditAdminAction("review.moderate"), validate({ body: z.object({ status: z.enum(["approved", "rejected"]) }) }), ctrl.moderateReview);
+export default router;

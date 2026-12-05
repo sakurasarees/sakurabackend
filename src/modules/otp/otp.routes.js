@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { z } from "zod";
+import { authLimiter } from "../../middleware/security.js";
+import { validate } from "../../middleware/validate.js";
+import { requestEmailOtp, verifyEmailOtpLogin, completePasswordReset } from "./otp.controller.js";
+const router = Router();
+const emailSchema = z.object({ email: z.string().email().max(254) });
+router.post("/request", authLimiter, validate({ body: emailSchema }), requestEmailOtp("login"));
+router.post("/verify", authLimiter, validate({ body: emailSchema.extend({ code: z.string().regex(/^\d{6}$/) }) }), verifyEmailOtpLogin);
+router.post("/password-reset/request", authLimiter, validate({ body: emailSchema }), requestEmailOtp("password_reset"));
+router.post("/password-reset/complete", authLimiter, validate({ body: emailSchema.extend({ code: z.string().regex(/^\d{6}$/), newPassword: z.string().min(10).regex(/[A-Z]/).regex(/[a-z]/).regex(/[0-9]/).regex(/[^A-Za-z0-9]/) }) }), completePasswordReset);
+export default router;

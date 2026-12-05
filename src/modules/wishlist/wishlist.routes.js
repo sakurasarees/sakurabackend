@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { z } from "zod";
+import { protect } from "../../middleware/auth.js";
+import { validate } from "../../middleware/validate.js";
+import * as ctrl from "./wishlist.controller.js";
+const router = Router();
+router.use(protect);
+router.get("/", ctrl.getWishlist);
+router.post("/items", validate({ body: z.object({ productId: z.string().regex(/^[a-f\d]{24}$/i) }) }), ctrl.addWishlistItem);
+router.delete("/items/:productId", ctrl.removeWishlistItem);
+export default router;
